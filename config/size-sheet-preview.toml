@@ -1,0 +1,62 @@
+timezone = "Asia/Shanghai"
+tenant_domain = "your-tenant.feishu.cn"
+identity = "user"
+command_timeout_seconds = 300
+command_retries = 2
+concurrency = 3
+
+[source]
+root_folder_token = "<REDACTED>"
+season_folder_tokens = { "25SS" = "YOURaf5dad2a7dcaf797da1f3f1", "25AW" = "YOUR59dbad76d2cd0fb419440eb", "26SS" = "YOURa7aab0291721563c90d9eea", "26AW" = "YOUR47eca661769336545583715", "27SS" = "YOUR377d89c582ff7f8c893eb55", "老款" = "YOUR048487b10dc5115e3eec0fb" }
+discover_seasons = true
+season_name_patterns = ["^\\d{2}(?:SS|AW)$", "^老款$"]
+allowed_categories = ["童装", "男装", "女装", "老款"]
+excluded_name_patterns = ["^HZ002F26-审版意见$"]
+accepted_file_extensions = [".xlsx", ".xlsm"]
+sheet_aliases = ["尺寸&工艺", "尺码表", "尺寸表"]
+boundary_label = "裁床要求"
+
+[source.style_source_priority]
+YSW409 = "YOUR05be1b31c9f8e35b2a159bd"
+YSW416 = "YOUR05be1b31c9f8e35b2a159bd"
+YSW418 = "YOUR05be1b31c9f8e35b2a159bd"
+
+[department_base]
+base_token = "<REDACTED>"
+table_id = "<REDACTED>"
+view_id = "<REDACTED>"
+supplementary_tables = [
+  { table_id = "<REDACTED>", view_id = "<REDACTED>" },
+]
+style_field = "款号"
+department_field = "运营部门"
+operator_field = "运营"
+source_id_field = "SourceID"
+responsible_field = "负责人"
+responsible_mapping_table_id = "<REDACTED>"
+responsible_mapping_department_field = "部门"
+responsible_mapping_person_field = "负责人"
+
+[targets]
+test_folder_token = "<REDACTED>"
+formal_root_folder_token = "<REDACTED>"
+
+[targets.test_department_folders]
+"运营一部（童装1部）" = "YOURa8a985254f55f503e678c03"
+"运营二部（童装2部）" = "YOURe70b19e4baaa27322734932"
+"运营三部（女装2部）" = "YOURdd88ceb3dd924317b3fefc9"
+"运营四部（女装1部）" = "YOUR195325ea4ac325bc099584b"
+"运营五部（女装3部）" = "YOURbdbf7011a245e467cb3ca3e"
+
+[targets.department_folders]
+"运营一部（童装1部）" = "YOUR486f53591edfe60fab78703"
+"运营二部（童装2部）" = "YOURd062e48961c2ada94a41533"
+"运营三部（女装2部）" = "YOUR4b33c6d8071a32df6a2bd6d"
+"运营四部（女装1部）" = "YOUR41fab9d33f7b527b31fe543"
+"运营五部（女装3部）" = "YOUR2d4e517642452802da53fc8"
+
+[safety]
+preview_only = true
+notifications_enabled = true
+test_writes_enabled = false
+formal_writes_enabled = false

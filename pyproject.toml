@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feishu-size-sheet-preview"
+version = "0.1.0"
+description = "Read-only Feishu size-sheet scanner and review report generator"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0,<2",
+    "psycopg[binary]>=3.2,<4",
+]
+
+[project.scripts]
+size-sheet-preview = "size_sheet_preview.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,27 @@
+[Unit]
+Description=飞书尺寸表实际负责人延迟通知
+Wants=network-online.target
+After=network-online.target size-sheet-daily.service
+
+[Service]
+Type=oneshot
+User=size-sheet
+Group=size-sheet
+WorkingDirectory=/opt/size-sheet-automation
+EnvironmentFile=/opt/size-sheet-automation/.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/opt/size-sheet-automation/.venv/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/size-sheet-automation/scripts/run_size_sheet_notify.sh
+TimeoutStartSec=1h
+UMask=0077
+Nice=10
+CPUQuota=30%
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

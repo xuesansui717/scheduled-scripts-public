@@ -1,0 +1,10 @@
+[Unit]
+Description=每天09:45发送飞书尺寸表负责人通知
+
+[Timer]
+OnCalendar=*-*-* 09:45:00 Asia/Shanghai
+Persistent=true
+Unit=size-sheet-notify.service
+
+[Install]
+WantedBy=timers.target

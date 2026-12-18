@@ -1,0 +1,10 @@
+[Unit]
+Description=每天执行一次飞书尺寸表任务
+
+[Timer]
+OnCalendar=*-*-* 02:10:00 Asia/Shanghai
+Persistent=true
+Unit=size-sheet-daily.service
+
+[Install]
+WantedBy=timers.target
